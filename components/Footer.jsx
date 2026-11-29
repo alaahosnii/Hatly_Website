@@ -10,6 +10,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import EmailIcon from "@mui/icons-material/Email";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PhoneIcon from "@mui/icons-material/Phone";
+import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 // import Link  from 'react-router-dom';
 
 
@@ -324,6 +325,13 @@ function Footer() {
                   }}
                 >
                   Alexandria, Egypt
+                </Typography>
+              </Stack>
+
+              <Stack direction="row" alignItems="center" spacing={1.5}>
+                <ReceiptLongIcon fontSize="small" sx={{ color: "#E0E0FF" }} />
+                <Typography variant="body2" color="inherit">
+                  Tax Registration No.: 779-128-761
                 </Typography>
               </Stack>
             </Stack>

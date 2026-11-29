@@ -9,6 +9,7 @@ import {
   Phone,
 } from "@mui/icons-material";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import { motion, useInView } from "framer-motion";
 
 const MotionGrid = motion(Grid);
@@ -130,6 +131,18 @@ export default function ContactUs() {
                 >
                   Cairo , Egypt
                 </Link>
+              </Box>
+
+              {/* Tax Registration */}
+              <Box display="flex" alignItems="center" gap={2}>
+                <ReceiptLongIcon sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
+                <Typography
+                  color="rgba(2, 19, 26, 0.73)"
+                  fontWeight="bold"
+                  fontSize={{ xs: 16, sm: 18 }}
+                >
+                  Tax Registration No.: 779-128-761
+                </Typography>
               </Box>
 
               {/* Social Icons */}

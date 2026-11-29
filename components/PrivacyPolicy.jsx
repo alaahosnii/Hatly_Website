@@ -517,6 +517,12 @@ function PrivacyPolicy() {
                 sx={{ m: 0, color: '#475569' }}
               />
             </ListItem>
+            <ListItem sx={{ px: 0, py: 0.5 }}>
+              <ListItemText
+                primary="Tax Registration No.: 779-128-761"
+                sx={{ m: 0, color: '#475569' }}
+              />
+            </ListItem>
           </List>
         </Box>
 
