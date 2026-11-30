@@ -97,26 +97,26 @@ export default function ContactUs() {
               <Box display="flex" alignItems="center" gap={2}>
                 <Phone sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
                 <Link
-                  href="https://wa.me/+971 04545546"
+                  href="tel:+201552622553"
                   color="rgba(2, 19, 26, 0.73)"
                   underline="hover"
                   fontWeight="bold"
                   fontSize={{ xs: 16, sm: 18 }}
                 >
-                  +971 04545546
+                  +201552622553
                 </Link>
               </Box>
 
               <Box display="flex" alignItems="center" gap={2}>
                 <MailOutline sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
                 <Link
-                  href="mailto:hatly160@gmail.com"
+                  href="mailto:support@hatly.tech"
                   color="rgba(2, 19, 26, 0.73)"
                   underline="hover"
                   fontWeight="bold"
                   fontSize={{ xs: 16, sm: 18 }}
                 >
-                  hatly160@gmail.com
+                  support@hatly.tech
                 </Link>
               </Box>
 
@@ -129,7 +129,7 @@ export default function ContactUs() {
                   fontWeight="bold"
                   fontSize={{ xs: 16, sm: 18 }}
                 >
-                  Cairo , Egypt
+                  Alexandria, Egypt
                 </Link>
               </Box>
 
@@ -152,7 +152,7 @@ export default function ContactUs() {
                     sx={{ color: "rgba(6, 64, 126, 0.73)", fontSize: "25px" }}
                   />
                 </IconButton>
-                <IconButton href="https://wa.me/+20 100 911 9214" target="_blank">
+                <IconButton href="https://wa.me/201552622553" target="_blank">
                   <WhatsAppIcon
                     sx={{ color: "rgba(36, 126, 6, 0.73)", fontSize: "25px" }}
                   />
