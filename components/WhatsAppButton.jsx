@@ -24,6 +24,7 @@ const WhatsAppButton = () => {
     >
       <button
         onClick={handleWhatsAppClick}
+        aria-label="Chat with Hatly on WhatsApp"
         style={{
           backgroundColor: '#25D366',
           color: 'white',

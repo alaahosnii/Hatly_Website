@@ -1,167 +1,86 @@
-'use client';
+import Link from 'next/link';
+import { FaWhatsapp } from 'react-icons/fa';
+import { HiOutlineMail, HiOutlinePhone } from 'react-icons/hi';
+import PageIntro from './site/PageIntro';
+import { CONTACT } from './site/content';
 
-import React, { useRef } from "react";
-import { Box, Typography, IconButton, Link, Grid } from "@mui/material";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import {
-  Facebook,
-  MailOutline,
-  Phone,
-} from "@mui/icons-material";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-import { motion, useInView } from "framer-motion";
-
-const MotionGrid = motion(Grid);
+const CHANNELS = [
+  {
+    Icon: HiOutlineMail,
+    title: 'Email',
+    detail: CONTACT.email,
+    note: 'Best for account questions and anything that needs screenshots.',
+    href: `mailto:${CONTACT.email}`,
+    action: 'Send an email',
+  },
+  {
+    Icon: FaWhatsapp,
+    title: 'WhatsApp',
+    detail: CONTACT.phone,
+    note: 'Quick questions about using the app.',
+    href: CONTACT.whatsapp,
+    action: 'Open WhatsApp',
+    external: true,
+  },
+  {
+    Icon: HiOutlinePhone,
+    title: 'Phone',
+    detail: CONTACT.phone,
+    note: 'When you would rather talk it through.',
+    href: `tel:${CONTACT.phone}`,
+    action: 'Call us',
+  },
+];
 
 export default function ContactUs() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -100px 0px" });
-
   return (
-    <Box 
-      ref={ref} 
-      id="contact" 
-      px={{ xs: 2, sm: 4, md: 6 }} 
-      py={{ xs: 6, sm: 8, md: 10 }}
-      display="flex"
-      flexDirection="column"
-      alignItems="flex-start"
-      minHeight="100vh"
-      justifyContent="center"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-        style={{ width: '100%' }}
-      >
-        <Typography
-          variant="h4"
-          gutterBottom
-          fontFamily="monospace"
-          fontWeight="bold"
-          mt={2}
-          textAlign="left"
-        >
-          Contact Us
-        </Typography>
-        <Box width="150px" height="2px" bgcolor="grey.300" mb={6} />
-      </motion.div>
+    <>
+      <PageIntro title="Contact us">
+        Questions about the app, a shipment or a trip? Our support team is a message away.
+      </PageIntro>
 
-      <MotionGrid
-        container
-        spacing={{ xs: 4, md: 6 }}
-        justifyContent="flex-start"
-        alignItems="flex-start"
-        initial={{ opacity: 0, y: 50 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7 }}
-        maxWidth="1200px"
-        width="100%"
-      >
-        {/* Left: Description */}
-        <Grid item xs={12} md={6}>
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <Typography 
-              variant="body1" 
-              color="textSecondary" 
-              fontWeight="bold"
-              textAlign="left"
-            >
-              We're here to help you every step of the way.
-              <br />
-              Whether it's about using the app, tracking shipments, or managing your trips — our support team is just a message away.
-            </Typography>
-          </motion.div>
-        </Grid>
-
-        {/* Right: Contact Info */}
-        <Grid item xs={12} md={6}>
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <Box 
-              display="flex" 
-              flexDirection="column" 
-              gap={2}
-              alignItems="flex-start"
-            >
-              {/* Phone */}
-              <Box display="flex" alignItems="center" gap={2}>
-                <Phone sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
-                <Link
-                  href="tel:+201552622553"
-                  color="rgba(2, 19, 26, 0.73)"
-                  underline="hover"
-                  fontWeight="bold"
-                  fontSize={{ xs: 16, sm: 18 }}
+      <section className="bg-paper py-16 lg:py-24">
+        <div className="mx-auto max-w-site px-5 md:px-8">
+          <ul className="grid gap-6 md:grid-cols-3">
+            {CHANNELS.map(({ Icon, title, detail, note, href, action, external }) => (
+              <li key={title} className="flex flex-col rounded-3xl bg-white p-7 shadow-[inset_0_0_0_1px_#DFE1F0]">
+                <Icon aria-hidden className="text-3xl text-indigo" />
+                <h2 className="mt-5 text-lg font-semibold text-ink">{title}</h2>
+                <p className="mt-1 font-medium text-ink">{detail}</p>
+                <p className="mt-2 flex-1 leading-relaxed text-ink-muted">{note}</p>
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="mt-6 self-start rounded-full bg-indigo px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-deep"
                 >
-                  +201552622553
-                </Link>
-              </Box>
+                  {action}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-              <Box display="flex" alignItems="center" gap={2}>
-                <MailOutline sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
-                <Link
-                  href="mailto:support@hatly.tech"
-                  color="rgba(2, 19, 26, 0.73)"
-                  underline="hover"
-                  fontWeight="bold"
-                  fontSize={{ xs: 16, sm: 18 }}
-                >
-                  support@hatly.tech
-                </Link>
-              </Box>
-
-              {/* Location */}
-              <Box display="flex" alignItems="center" gap={2}>
-                <LocationOnIcon sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
-                <Link
-                  color="rgba(2, 19, 26, 0.73)"
-                  underline="hover"
-                  fontWeight="bold"
-                  fontSize={{ xs: 16, sm: 18 }}
-                >
-                  Alexandria, Egypt
-                </Link>
-              </Box>
-
-              {/* Tax Registration */}
-              <Box display="flex" alignItems="center" gap={2}>
-                <ReceiptLongIcon sx={{ color: "rgba(2, 19, 26, 0.73)" }} />
-                <Typography
-                  color="rgba(2, 19, 26, 0.73)"
-                  fontWeight="bold"
-                  fontSize={{ xs: 16, sm: 18 }}
-                >
-                  Tax Registration No.: 779-128-761
-                </Typography>
-              </Box>
-
-              {/* Social Icons */}
-              <Box display="flex" gap={2} mt={2}>
-                <IconButton href="https://web.facebook.com/profile.php?id=61561175183049" target="_blank">
-                  <Facebook
-                    sx={{ color: "rgba(6, 64, 126, 0.73)", fontSize: "25px" }}
-                  />
-                </IconButton>
-                <IconButton href="https://wa.me/201552622553" target="_blank">
-                  <WhatsAppIcon
-                    sx={{ color: "rgba(36, 126, 6, 0.73)", fontSize: "25px" }}
-                  />
-                </IconButton>
-              </Box>
-            </Box>
-          </motion.div>
-        </Grid>
-      </MotionGrid>
-    </Box>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="rounded-3xl bg-white p-7 shadow-[inset_0_0_0_1px_#DFE1F0]">
+              <h2 className="text-lg font-semibold text-ink">Problem with a delivery?</h2>
+              <p className="mt-2 leading-relaxed text-ink-muted">
+                Open a support request from the deal inside the app. It keeps the shipment details and your
+                messages together, so our team can review the case faster.
+              </p>
+            </div>
+            <div className="rounded-3xl bg-white p-7 shadow-[inset_0_0_0_1px_#DFE1F0]">
+              <h2 className="text-lg font-semibold text-ink">Company details</h2>
+              <p className="mt-3 text-ink-muted">Hatly, {CONTACT.city}</p>
+              <p className="mt-1 text-ink-muted">
+                Tax Registration No.: <span className="font-medium text-ink">{CONTACT.taxNumber}</span>
+              </p>
+              <p className="mt-4 text-sm text-ink-muted">
+                Have an idea for the app?{' '}
+                <Link href="/feedback" className="text-indigo underline underline-offset-4">Send us feedback</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,198 +1,116 @@
 'use client';
 
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import Divider from '@mui/material/Divider';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import HomeIcon from '@mui/icons-material/Home';
-import HelpIcon from '@mui/icons-material/Help';
-import InfoIcon from '@mui/icons-material/Info';
-import PhoneIcon from '@mui/icons-material/Phone';
-import MenuIcon from '@mui/icons-material/Menu';
-import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { HiOutlineMenuAlt3, HiX } from 'react-icons/hi';
+import { STORE_LINKS } from './site/content';
 
-const img = "/images/mainLogo.png";
+// Site navigation. Add routes here.
+const pages = [
+  { name: 'How it works', path: '/#how-it-works' },
+  { name: 'Safety', path: '/#safety' },
+  { name: 'FAQs', path: '/frequently-asked' },
+  { name: 'About', path: '/about-us' },
+  { name: 'Contact', path: '/contact-us' },
+];
 
-export default function TemporaryDrawer() {
-  const pages = [
-    { name: "Home", path: "/" },
-
-    { name: "About Us", path: "/about-us" },
-    { name: "F&Qs", path: "/frequently-asked" },
-    { name: "Contact Us", path: "/contact-us" },
-
-  ];
+export default function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
-  const isSpecialPage = pathname === "/frequently-asked";
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const [open, setOpen] = React.useState(false);
-  const [isWhiteBackground, setIsWhiteBackground] = React.useState(false);
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      // Get the element at the current scroll position
-      const element = document.elementFromPoint(window.innerWidth / 2, 50);
-      if (element) {
-        const computedStyle = window.getComputedStyle(element);
-        const backgroundColor = computedStyle.backgroundColor;
-        // Check if the background is white or light colored
-        const isLightBackground = backgroundColor.includes('255, 255, 255') ||
-          backgroundColor.includes('rgba(255, 255, 255') ||
-          backgroundColor.includes('rgb(255, 255, 255');
-        setIsWhiteBackground(isLightBackground);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleDrawer = (newOpen) => () => {
-    setOpen(newOpen);
-  };
+  // Close the mobile menu after navigating.
+  useEffect(() => setOpen(false), [pathname]);
 
-  const handleNavigation = (path) => {
-    router.push(path);
-    setOpen(false);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-  const DrawerList = (
-    <Box sx={{ width: 250, color: "#4141DA", fontWeight: "bold", fontSize: "25px", }} role="presentation" onClick={toggleDrawer(false)}>
-
-      {/* List of Menu Items */}
-      <List>
-        <img
-          src={img}
-          width="100%"
-          height="110"
-          padding="0"
-          alt="Logo"
-          style={{
-            position: 'relative',
-
-          }}
-        />
-        <Box width="100%" height="1px" bgcolor="grey.300" />
-
-        {pages.map((page, index) => (
-          <ListItem key={page.name} disablePadding>
-            <ListItemButton
-              onClick={() => handleNavigation(page.path)}
-              sx={{
-                paddingBlock: "12px",
-                backgroundColor: "transparent",
-                transition: 'all 0.5s ease',
-                '&:hover': {
-                  backgroundColor: "#4141DA",
-                  '& .MuiListItemIcon-root': {
-                    color: 'white',
-                  },
-                  '& .MuiTypography-root': { // targets ListItemText
-                    color: 'white',
-                  },
-                },
-              }}
-            >
-              <ListItemIcon sx={{ color: "black" }}>
-                {index === 0 ? (
-                  <HomeIcon sx={{ fontSize: "23px" }} />
-                ) : index === 1 ? (
-                  <HelpIcon sx={{ fontSize: "23px" }} />
-                ) : index === 2 ? (
-                  <InfoIcon sx={{ fontSize: "23px" }} />
-                ) : (
-                  <PhoneIcon sx={{ fontSize: "23px" }} />
-                )}
-              </ListItemIcon>
-
-              <ListItemText
-                primary={page.name}
-                primaryTypographyProps={{
-                  sx: { color: "black", fontSize: "18px" },
-                }}
-              />
-            </ListItemButton>
-
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+  const isActive = (path) => !path.includes('#') && pathname === path;
 
   return (
-    <div>
-      {/* Menu Icon Button */}
-      <IconButton
-        onClick={toggleDrawer(true)}
-        sx={{
-          position: 'fixed',
-          top: 20,
-          left: 20,
-          padding: '10px',
-          zIndex: 1000,
-          backgroundColor: 'rgba(0, 0, 0, 0.2)',
-          borderRadius: '50%',
-          '&:hover': {
-            backgroundColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        }}
-      >
-        <MenuIcon sx={{
-          color: isSpecialPage ? '#4141DA' : 'white',
-          fontSize: "35px"
-        }} />
-      </IconButton>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
+        scrolled || open ? 'border-line bg-white/95 backdrop-blur' : 'border-transparent bg-white/80 backdrop-blur'
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] max-w-site items-center justify-between px-5 md:px-8">
+        <Link href="/" aria-label="Hatly home" className="shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/mainLogo.png" alt="Hatly" className="h-14 w-auto -ml-3" />
+        </Link>
 
-      {/* Drawer component */}
-      <Drawer
-        open={open}
-        onClose={toggleDrawer(false)}
-        sx={{
-          '.MuiDrawer-paper': {
-            animation: 'fadeSlideIn 0.5s ease-out',
-          }
-        }}
-      >
-        {DrawerList}
-      </Drawer>
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          {pages.map((p) => (
+            <Link
+              key={p.path}
+              href={p.path}
+              aria-current={isActive(p.path) ? 'page' : undefined}
+              className={`text-[15px] transition-colors hover:text-indigo ${
+                isActive(p.path) ? 'font-semibold text-indigo' : 'text-ink-muted'
+              }`}
+            >
+              {p.name}
+            </Link>
+          ))}
+        </nav>
 
-      {/* Logo at the top-right corner of the page
-        <img
-          src={img}
-          width="200"
-          height="200"
-          alt="Logo"
-          style={{
-            position: 'absolute',
-            // top: '10px',
-            right: '20px',
-            zIndex: 1001, // Ensure the logo is on top of everything else
-          }}
-        /> */}
+        <div className="flex items-center gap-2">
+          <a
+            href="/#download"
+            className="hidden rounded-full bg-indigo px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-deep sm:inline-block"
+          >
+            Get the app
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-indigo-soft lg:hidden"
+          >
+            {open ? <HiX size={24} /> : <HiOutlineMenuAlt3 size={24} />}
+          </button>
+        </div>
+      </div>
 
-      {/* CSS for animation */}
-      <style>
-        {`
-            @keyframes fadeSlideIn {
-              from {
-                transform: translateX(-100%); /* Start off the screen to the left */
-                opacity: 0; /* Start as invisible */
-              }
-              to {
-                transform: translateX(0); /* Move into its original position */
-                opacity: 1; /* Fade in */
-              }
-            }
-          `}
-      </style>
-    </div>
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-white px-5 pb-6 pt-2 lg:hidden">
+          <ul>
+            {pages.map((p) => (
+              <li key={p.path}>
+                <Link
+                  href={p.path}
+                  onClick={() => setOpen(false)}
+                  className="block border-b border-line py-4 text-lg text-ink"
+                >
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex gap-3">
+            <a href={STORE_LINKS.appStore} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-xl bg-ink py-3 text-center text-sm font-semibold text-white">
+              App Store
+            </a>
+            <a href={STORE_LINKS.googlePlay} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-xl bg-ink py-3 text-center text-sm font-semibold text-white">
+              Google Play
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

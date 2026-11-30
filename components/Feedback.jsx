@@ -1,10 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Box, TextField, Button, Typography, Container, Paper, IconButton } from '@mui/material';
+import { Box, TextField, Button, Container, Paper, IconButton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
+import PageIntro from './site/PageIntro';
+
+const brandButton = {
+  textTransform: 'none',
+  fontWeight: 600,
+  borderRadius: '999px',
+  boxShadow: 'none',
+  backgroundColor: '#4141DA',
+  '&:hover': { backgroundColor: '#2E2EB0', boxShadow: 'none' },
+};
 
 const VisuallyHiddenInput = styled('input')({
   clip: 'rect(0 0 0 0)',
@@ -97,16 +107,17 @@ const Feedback = () => {
   };
 
   return (
-    <Container maxWidth="md" sx={{ py: 8 }}>
-      <Paper elevation={3} sx={{ p: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom align="center">
-          Send Us Your Feedback
-        </Typography>
-        
-        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 3 }}>
+    <>
+    <PageIntro title="Send us your feedback">
+      Something not working, or an idea that would make Hatly better? Tell us. Screenshots help.
+    </PageIntro>
+    <Box sx={{ bgcolor: '#F4F5FB', py: { xs: 6, md: 10 } }}>
+    <Container maxWidth="md">
+      <Paper elevation={0} sx={{ p: { xs: 3, sm: 5 }, borderRadius: '24px', boxShadow: 'inset 0 0 0 1px #DFE1F0' }}>
+        <Box component="form" onSubmit={handleSubmit}>
           <TextField
             fullWidth
-            label="Description"
+            label="Your feedback"
             name="description"
             multiline
             rows={4}
@@ -120,9 +131,9 @@ const Feedback = () => {
             component="label"
             variant="contained"
             startIcon={<CloudUploadIcon />}
-            sx={{ mt: 2, mb: 2 }}
+            sx={{ ...brandButton, mt: 2, mb: 2, backgroundColor: '#ECECFC', color: '#4141DA', '&:hover': { backgroundColor: '#DCDCFA', boxShadow: 'none' } }}
           >
-            Upload Photos
+            Add screenshots
             <VisuallyHiddenInput 
               type="file" 
               onChange={handlePhotoChange} 
@@ -147,6 +158,7 @@ const Feedback = () => {
                   />
                   <IconButton
                     size="small"
+                    aria-label={`Remove screenshot ${index + 1}`}
                     onClick={() => handleRemovePhoto(index)}
                     sx={{
                       position: 'absolute',
@@ -171,13 +183,15 @@ const Feedback = () => {
             variant="contained"
             color="primary"
             size="large"
-            sx={{ mt: 3 }}
+            sx={{ ...brandButton, mt: 3, py: 1.5 }}
           >
-            Send Feedback
+            Send feedback
           </Button>
         </Box>
       </Paper>
     </Container>
+    </Box>
+    </>
   );
 };
 

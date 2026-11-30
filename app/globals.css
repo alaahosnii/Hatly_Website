@@ -1,24 +1,14 @@
-@font-face {
-  font-family: 'Glancyr';
-  src: url('/Glancyr/glancyr-glancyr-regular-400.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-bold-700.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-bold-italic-700.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-extra-light-100.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-extra-light-italic-100.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-light-200.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-light-italic-200.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-medium-500.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-medium-italic-500.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-regular-italic-400.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-semibold-600.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-semibold-italic-600.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-thin-200.ttf') format('truetype'),
-       url('/Glancyr/glancyr-glancyr-thin-italic-200.ttf') format('truetype');
-  font-weight: normal;
-}
+/* One @font-face per weight — a single face with many src entries only ever loads the first file. */
+@font-face { font-family: 'Glancyr'; font-weight: 300; font-style: normal; font-display: swap; src: url('/Glancyr/glancyr-glancyr-light-200.ttf') format('truetype'); }
+@font-face { font-family: 'Glancyr'; font-weight: 400; font-style: normal; font-display: swap; src: url('/Glancyr/glancyr-glancyr-regular-400.ttf') format('truetype'); }
+@font-face { font-family: 'Glancyr'; font-weight: 400; font-style: italic; font-display: swap; src: url('/Glancyr/glancyr-glancyr-regular-italic-400.ttf') format('truetype'); }
+@font-face { font-family: 'Glancyr'; font-weight: 500; font-style: normal; font-display: swap; src: url('/Glancyr/glancyr-glancyr-medium-500.ttf') format('truetype'); }
+@font-face { font-family: 'Glancyr'; font-weight: 600; font-style: normal; font-display: swap; src: url('/Glancyr/glancyr-glancyr-semibold-600.ttf') format('truetype'); }
+@font-face { font-family: 'Glancyr'; font-weight: 700; font-style: normal; font-display: swap; src: url('/Glancyr/glancyr-glancyr-bold-700.ttf') format('truetype'); }
 
 :root {
   font-family: 'Glancyr', sans-serif !important;
+  color: #15153A;
 }
 
 * {
@@ -28,9 +18,30 @@
   font-family: 'Glancyr', sans-serif !important;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
 body {
   font-family: 'Glancyr', sans-serif !important;
-  background: #f5f5f5 !important;
+  background: #F4F5FB !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #4141DA;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @tailwind base;

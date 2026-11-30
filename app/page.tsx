@@ -1,38 +1,19 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import FirstSection from '@/components/MainSection';
-import Screen from '@/components/Screen';
-import StatsSection from '@/components/StateSection';
-import HowWorks from '@/components/HowWorks';
-import PlatformFeatues from '@/components/platformFeatues';
-import SecondScreen from '@/components/SecondScreen';
-import Loader from '@/components/Loader/Loader';
+import Hero from '@/components/home/Hero';
+import HowItWorks from '@/components/home/HowItWorks';
+import Safety from '@/components/home/Safety';
+import Costs from '@/components/home/Costs';
+import FaqPreview from '@/components/home/FaqPreview';
+import DownloadBand from '@/components/site/DownloadBand';
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fakeDataFetch = () => {
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 2000);
-    };
-
-    fakeDataFetch();
-  }, []);
-
-  if (isLoading) {
-    return <Loader />;
-  }
-
   return (
-    <div>
-      <FirstSection />
-      <Screen />
-      <HowWorks />
-      <SecondScreen />
-      <PlatformFeatues />
-    </div>
+    <>
+      <Hero />
+      <HowItWorks />
+      <Safety />
+      <Costs />
+      <FaqPreview />
+      <DownloadBand />
+    </>
   );
 }

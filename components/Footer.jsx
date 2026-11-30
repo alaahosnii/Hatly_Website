@@ -1,498 +1,113 @@
-'use client';
-
-import { Box, Stack, Typography, IconButton, Link as MuiLink } from "@mui/material";
 import Link from 'next/link';
-import React from "react";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import EmailIcon from "@mui/icons-material/Email";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import PhoneIcon from "@mui/icons-material/Phone";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-// import Link  from 'react-router-dom';
+import { FaFacebookF, FaInstagram, FaXTwitter } from 'react-icons/fa6';
+import { CONTACT, SOCIAL, STORE_LINKS } from './site/content';
 
+const COLUMNS = [
+  {
+    title: 'Hatly',
+    links: [
+      { label: 'How it works', href: '/#how-it-works' },
+      { label: 'Safety', href: '/#safety' },
+      { label: 'Pricing and refunds', href: '/#pricing' },
+      { label: 'About us', href: '/about-us' },
+    ],
+  },
+  {
+    title: 'Help',
+    links: [
+      { label: 'FAQs', href: '/frequently-asked' },
+      { label: 'Contact us', href: '/contact-us' },
+      { label: 'Send feedback', href: '/feedback' },
+    ],
+  },
+  {
+    title: 'Get the app',
+    links: [
+      { label: 'App Store', href: STORE_LINKS.appStore, external: true },
+      { label: 'Google Play', href: STORE_LINKS.googlePlay, external: true },
+    ],
+  },
+];
 
+const SOCIALS = [
+  { label: 'Hatly on Facebook', href: SOCIAL.facebook, Icon: FaFacebookF },
+  { label: 'Hatly on X', href: SOCIAL.x, Icon: FaXTwitter },
+  { label: 'Hatly on Instagram', href: SOCIAL.instagram, Icon: FaInstagram },
+];
 
-
-function Footer() {
-  const footerLinks = [
-
-    {
-      title: "App",
-      links: ["Trade", "Download"],
-    },
-    {
-      title: "Need Help",
-      links: ["About Us", "FAQs"],
-    }
-  ];
-
+export default function Footer() {
   return (
-    <Box
-      sx={{
-        background: "linear-gradient(135deg, #4141DA 0%, #6A6AFF 100%)",
-        width: "100%",
-        minHeight: "400px",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: { xs: "20px", md: "60px " },
-        flexDirection: "column",
-        color: "white",
-        position: "relative",
-        overflow: "hidden",
-        boxShadow: "0 -10px 30px rgba(65, 65, 218, 0.3)",
-        "&:before": {
-          content: '""',
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: "4px",
-          background: "linear-gradient(90deg, #6366F1, #8B5CF6, #EC4899)",
-        },
-      }}
-    >
-      {/* Background decorative elements */}
-      <Box
-        sx={{
-          position: "absolute",
-          bottom: 0,
-          right: 0,
-          width: "300px",
-          height: "300px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(65,65,218,0) 70%)",
-          transform: "translate(30%, 30%)",
-          zIndex: 1,
-        }}
-      />
+    <footer className="bg-ink text-white">
+      <div className="mx-auto max-w-site px-5 pb-10 pt-16 md:px-8">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+          <div>
+            <p className="text-2xl font-bold">hatly</p>
+            <p className="mt-3 max-w-xs text-white/65">
+              Items from abroad, carried by verified travelers already flying your way.
+            </p>
+            <address className="mt-8 space-y-2 not-italic text-white/80">
+              <p>
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-white hover:underline">
+                  {CONTACT.email}
+                </a>
+              </p>
+              <p>
+                <a href={`tel:${CONTACT.phone}`} className="hover:text-white hover:underline">
+                  {CONTACT.phone}
+                </a>
+              </p>
+              <p>{CONTACT.city}</p>
+              <p>Tax Registration No.: {CONTACT.taxNumber}</p>
+            </address>
+          </div>
 
-      <Box
-        sx={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "200px",
-          height: "200px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(65,65,218,0) 70%)",
-          transform: "translate(-30%, -30%)",
-          zIndex: 1,
-        }}
-      />
-
-      {/* Animated floating circles */}
-      <Box
-        sx={{
-          position: "absolute",
-          top: "20%",
-          right: "15%",
-          width: "10px",
-          height: "10px",
-          borderRadius: "50%",
-          backgroundColor: "rgba(255,255,255,0.3)",
-          animation: "float 6s ease-in-out infinite",
-          "@keyframes float": {
-            "0%, 100%": { transform: "translateY(0) translateX(0)" },
-            "50%": { transform: "translateY(-20px) translateX(10px)" },
-          },
-        }}
-      />
-      <Box
-        sx={{
-          position: "absolute",
-          bottom: "30%",
-          left: "20%",
-          width: "8px",
-          height: "8px",
-          borderRadius: "50%",
-          backgroundColor: "rgba(255,255,255,0.2)",
-          animation: "float2 5s ease-in-out infinite",
-          "@keyframes float2": {
-            "0%, 100%": { transform: "translateY(0) translateX(0)" },
-            "50%": { transform: "translateY(15px) translateX(-5px)" },
-          },
-        }}
-      />
-
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: "1400px",
-          position: "relative",
-          zIndex: 2,
-        }}
-      >
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          justifyContent="space-between"
-          alignItems={{ xs: "center", md: "flex-start" }}
-          spacing={{ xs: 4, md: 0 }}
-          sx={{
-            width: "100%",
-            flexWrap: "wrap",
-            textAlign: { xs: "center", md: "left" },
-          }}
-        >
-          {/* Brand Info Column */}
-          <Box
-            sx={{
-              flex: { xs: "1 1 100%", md: "1" },
-              minWidth: { xs: "100%", md: "300px" },
-              mb: { xs: 2, md: 0 },
-              display: "flex",
-              flexDirection: "column",
-              alignItems: { xs: "center", md: "flex-start" },
-              textAlign: { xs: "center", md: "left" },
-            }}
-          >
-            <Typography
-              variant="h4"
-              sx={{
-                fontWeight: "bold",
-                mb: 2,
-                background: "linear-gradient(90deg, #FFFFFF, #E0E0FF)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                display: "inline-block",
-                textShadow: "0 2px 4px rgba(0,0,0,0.1)",
-                fontSize: { xs: "1.8rem", md: "2.2rem" },
-              }}
-            >
-              HATLY
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{
-                mb: 2,
-                opacity: 0.9,
-                fontStyle: "italic",
-                position: "relative",
-                display: "inline-block",
-                "&:after": {
-                  content: '""',
-                  position: "absolute",
-                  bottom: -8,
-                  left: 0,
-                  width: "100%",
-                  height: "1px",
-                  background: "linear-gradient(90deg, rgba(255,255,255,0.5), transparent)",
-                }
-              }}
-            >
-              From here to here .. We make it Clear.
-            </Typography>
-
-            {/* Social Icons */}
-            <Stack
-              direction="row"
-              spacing={1}
-              sx={{
-                mb: 3,
-                justifyContent: { xs: "center", md: "flex-start" }
-              }}
-            >
-              <IconButton
-                href="https://web.facebook.com/profile.php?id=61561175183049"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  color: "white",
-                  bgcolor: "rgba(255,255,255,0.2)",
-                  "&:hover": {
-                    bgcolor: "#1877F2",
-                    transform: "translateY(-3px)",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                  },
-                  transition: "all 0.3s ease",
-                  backdropFilter: "blur(5px)",
-                }}
-              >
-                <FacebookIcon />
-              </IconButton>
-              <IconButton
-                href="https://x.com/Hatly_1"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  color: "white",
-                  bgcolor: "rgba(255,255,255,0.2)",
-                  "&:hover": {
-                    bgcolor: "#1DA1F2",
-                    transform: "translateY(-3px)",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                  },
-                  transition: "all 0.3s ease",
-                  backdropFilter: "blur(5px)",
-                }}
-              >
-                <TwitterIcon />
-              </IconButton>
-              <IconButton
-                href="https://www.linkedin.com/yourpage"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  color: "white",
-                  bgcolor: "rgba(255,255,255,0.2)",
-                  "&:hover": {
-                    bgcolor: "#0A66C2",
-                    transform: "translateY(-3px)",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                  },
-                  transition: "all 0.3s ease",
-                  backdropFilter: "blur(5px)",
-                }}
-              >
-                <LinkedInIcon />
-              </IconButton>
-              <IconButton
-                href="https://www.instagram.com/hatly_2025/profilecard/?igsh=NHdieXB4aDk1NG4="
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  color: "white",
-                  bgcolor: "rgba(255,255,255,0.2)",
-                  "&:hover": {
-                    background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
-                    transform: "translateY(-3px)",
-                    boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                  },
-                  transition: "all 0.3s ease",
-                  backdropFilter: "blur(5px)",
-                }}
-              >
-                <InstagramIcon />
-              </IconButton>
-            </Stack>
-
-            {/* Contact Info */}
-            <Stack
-              spacing={1.5}
-              sx={{
-                opacity: 0.9,
-                alignItems: { xs: "center", md: "flex-start" }
-              }}
-            >
-              <Stack direction="row" alignItems="center" spacing={1.5}>
-                <EmailIcon fontSize="small" sx={{ color: "#E0E0FF" }} />
-                <MuiLink
-                  href="mailto:support@hatly.tech"
-                  underline="hover"
-                  color="inherit"
-                  sx={{
-                    cursor: 'pointer',
-                    "&:hover": {
-                      color: "white",
-                    }
-                  }}
-                >
-                  <Typography variant="body2">support@hatly.tech</Typography>
-                </MuiLink>
-              </Stack>
-
-              <Stack direction="row" alignItems="center" spacing={1.5}>
-                <PhoneIcon fontSize="small" sx={{ color: "#E0E0FF" }} />
-                <MuiLink
-                  href="tel:+201552622553"
-                  underline="hover"
-                  color="inherit"
-                  sx={{
-                    cursor: 'pointer',
-                    "&:hover": {
-                      color: "white",
-                    }
-                  }}
-                >
-                  <Typography variant="body2">+201552622553</Typography>
-                </MuiLink>
-              </Stack>
-
-              <Stack direction="row" alignItems="flex-start" spacing={1.5}>
-                <LocationOnIcon fontSize="small" sx={{ color: "#E0E0FF", mt: 0.5 }} />
-                <Typography
-                  variant="body2"
-                  color="inherit"
-                  sx={{
-                    cursor: 'pointer',
-                    "&:hover": {
-                      color: "white",
-                    }
-                  }}
-                >
-                  Alexandria, Egypt
-                </Typography>
-              </Stack>
-
-              <Stack direction="row" alignItems="center" spacing={1.5}>
-                <ReceiptLongIcon fontSize="small" sx={{ color: "#E0E0FF" }} />
-                <Typography variant="body2" color="inherit">
-                  Tax Registration No.: 779-128-761
-                </Typography>
-              </Stack>
-            </Stack>
-          </Box>
-
-          {/* Links Columns */}
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={{ xs: 4, sm: 6, md: 8 }}
-            sx={{
-              flex: { xs: "1 1 100%", md: "2" },
-              justifyContent: "space-around",
-              alignItems: { xs: "center", md: "flex-start" },
-              width: "100%",
-            }}
-          >
-            {footerLinks.map((section, index) => (
-              <Box key={index}>
-                <Typography
-                  variant="h6"
-                  sx={{
-                    fontWeight: "bold",
-                    mb: 3,
-                    position: "relative",
-                    fontSize: "1.1rem",
-                    letterSpacing: "0.5px",
-                    "&:after": {
-                      content: '""',
-                      position: "absolute",
-                      bottom: -8,
-                      left: { xs: "50%", md: 0 },
-                      transform: { xs: "translateX(-50%)", md: "none" },
-                      width: "40px",
-                      height: "3px",
-                      background: "linear-gradient(90deg, #FFFFFF, #E0E0FF)",
-                      borderRadius: "2px",
-                      transition: "width 0.3s ease",
-                    },
-                    "&:hover:after": {
-                      width: "60px",
-                    }
-                  }}
-                >
-                  {section.title}
-                </Typography>
-                <Stack spacing={1.5}>
-                  {section.links.map((link, idx) => (
-                    <MuiLink
-                      key={idx}
-                      href="#"
-                      underline="none"
-                      sx={{
-                        color: "rgba(255,255,255,0.9)",
-                        "&:hover": {
-                          color: "white",
-                          transform: "translateX(5px)",
-                          textShadow: "0 0 5px rgba(255,255,255,0.5)",
-                        },
-                        transition: "all 0.2s ease",
-                        fontSize: "0.95rem",
-                        display: "inline-block",
-                      }}
-                    >
-                      {link}
-                    </MuiLink>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            {COLUMNS.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <h2 className="text-sm font-semibold text-white/50">{col.title}</h2>
+                <ul className="mt-4 space-y-3">
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      {l.external ? (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white hover:underline">
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href} className="text-white/85 hover:text-white hover:underline">
+                          {l.label}
+                        </Link>
+                      )}
+                    </li>
                   ))}
-                </Stack>
-              </Box>
+                </ul>
+              </nav>
             ))}
-          </Stack>
-        </Stack>
+          </div>
+        </div>
 
-        {/* Divider */}
-        <Box
-          sx={{
-            width: "100%",
-            height: "1px",
-            bgcolor: "rgba(255,255,255,0.2)",
-            my: 5,
-            position: "relative",
-            "&:before": {
-              content: '""',
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: "100px",
-              height: "1px",
-              background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent)",
-            }
-          }}
-        />
-
-        {/* Bottom Section */}
-        <Stack
-          direction={{ xs: "column-reverse", md: "row" }}
-          justifyContent="space-between"
-          alignItems="center"
-          spacing={2}
-        >
-          <Typography
-            variant="body2"
-            sx={{
-              opacity: 0.8,
-              fontSize: "0.85rem",
-            }}
-          >
-            © {new Date().getFullYear()} HATLY. All rights reserved.
-          </Typography>
-
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={{ xs: 1, sm: 3 }}
-            divider={
-              <Box
-                sx={{
-                  width: "1px",
-                  height: "16px",
-                  bgcolor: "rgba(255,255,255,0.3)",
-                  display: { xs: "none", sm: "block" },
-                  my: "auto",
-                }}
-              />
-            }
-            sx={{
-              textAlign: { xs: "center", sm: "left" },
-              justifyContent: { xs: "center", sm: "flex-start" },
-              "& a": {
-                color: "rgba(255,255,255,0.9)",
-                textDecoration: "none",
-                fontSize: "0.85rem",
-                "&:hover": {
-                  color: "white",
-                  textDecoration: "underline",
-                  textShadow: "0 0 5px rgba(255,255,255,0.3)",
-                },
-                transition: "all 0.2s ease",
-                position: "relative",
-                "&:after": {
-                  content: '""',
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  width: "0%",
-                  height: "1px",
-                  bgcolor: "white",
-                  transition: "width 0.3s ease",
-                },
-                "&:hover:after": {
-                  width: "100%",
-                }
-              },
-            }}
-          >
-            <Link href="/privacy-policy">Privacy policy</Link>
-            <Link href="/terms-of-service">Terms of service</Link>
-            <Link href="/refund-policy">Refund policy</Link>
-          </Stack>
-        </Stack>
-      </Box>
-    </Box>
+        <div className="mt-14 flex flex-col-reverse gap-6 border-t border-white/15 pt-8 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Hatly. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/privacy-policy" className="hover:text-white hover:underline">Privacy policy</Link>
+            <Link href="/terms-of-service" className="hover:text-white hover:underline">Terms of service</Link>
+            <Link href="/refund-policy" className="hover:text-white hover:underline">Refund policy</Link>
+            <span className="flex gap-2">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-indigo"
+                >
+                  <Icon size={15} aria-hidden />
+                </a>
+              ))}
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
-
-export default Footer;

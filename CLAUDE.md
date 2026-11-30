@@ -17,24 +17,29 @@ Marketing website for "Hatly" built with the **Next.js 15 App Router**, React 19
 
 - **`app/`** — routes only. Each `page.tsx` is a thin wrapper that renders one component from `components/`
   (e.g. `app/about-us/page.tsx` → `<About />`). Route metadata lives in `app/layout.tsx`.
-  `app/page.tsx` is the home page and is a `'use client'` component with a 2s fake-loading `<Loader />` gate.
+  `app/page.tsx` is the home page; it composes the sections in `components/home/`. Route `page.tsx` files
+  export their own `metadata`; site-wide defaults live in `app/layout.tsx`.
 - **`components/`** — nearly all real UI, written as `.jsx` (not TypeScript). The `.tsx` in `app/` exists
   only to satisfy the App Router. Components using hooks, MUI, or browser APIs need `'use client'`.
-- **`components/Home.jsx`** is legacy/unused — the home page composition is inlined in `app/page.tsx`.
-  Keep the two in sync or prefer editing `app/page.tsx`.
-- Global chrome (`Drawer` nav, `Footer`, `WhatsAppButton`, Vercel `<Analytics />`) is mounted once in
-  `app/layout.tsx` and wraps every route.
-- Navigation is driven by a `pages` array inside `components/Drawer.jsx` — add routes there, and the
-  drawer also does scroll-position-based background switching per pathname.
+- **`components/site/content.js`** is the single source for facts shown on the site: store links, contact
+  details, tax number, how-it-works steps, safety points, costs, refunds, prohibited items and FAQs. The copy
+  is drawn from the Terms/Refund/Privacy policy pages, so keep it consistent with them.
+- **`components/site/`** holds shared pieces (`StoreBadges`, `PageIntro`, `FaqList`, `DownloadBand`).
+- Global chrome (the fixed header in `components/Drawer.jsx`, `Footer`, `WhatsAppButton`, Vercel
+  `<Analytics />`) is mounted once in `app/layout.tsx`. `<main>` has 72px top padding for the fixed header.
+- Navigation is driven by a `pages` array inside `components/Drawer.jsx` — add routes there.
 
 ### Styling — three systems coexist
 
-1. **Tailwind** (`tailwind.config.js`) — custom `font-glancyr` family
-2. **MUI** (`@mui/material` v7 + `@emotion`) — used heavily in `Drawer` and interactive components
+1. **Tailwind** (`tailwind.config.js`) — the main system for new UI. Brand tokens: `indigo` (#4141DA,
+   `indigo-deep`, `indigo-soft`), `ink` / `ink-muted`, `paper`, `line`, `amber` (status only), `max-w-site`.
+   The brand font is Glancyr (one `@font-face` per weight in `app/globals.css`).
+2. **MUI** (`@mui/material` v7 + `@emotion`) — still used by the policy pages and `Feedback`
 3. **styled-components** — enabled via `compiler.styledComponents` in `next.config.js`; some components
-   also ship a plain `.css` file (e.g. `Contact.css`, `Loader/loader.css`)
+   (legacy)
 
-Animation: `framer-motion`, `react-awesome-reveal`, `react-countup`.
+Animation: keep it minimal — the hero flight-path draw is the one page-load animation. Global CSS honours
+`prefers-reduced-motion`.
 
 ## Conventions
 
@@ -45,5 +50,4 @@ Animation: `framer-motion`, `react-awesome-reveal`, `react-countup`.
 
 ## Note
 
-The `.next/` build directory is currently committed to git (not in `.gitignore`). Avoid staging its
-changes in commits; consider adding `.next` to `.gitignore`.
+The `.next/` build directory is git-ignored; never commit build output.
