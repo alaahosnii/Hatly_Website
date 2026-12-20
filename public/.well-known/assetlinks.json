@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hatly.hatly_user",
+      "sha256_cert_fingerprints": [
+        "EA:0E:B5:03:B9:01:EA:B9:CD:B6:BE:DE:A6:5C:85:43:53:20:90:F4:3B:62:B3:9C:CB:6F:39:F2:53:92:85:C7",
+        "9D:13:76:1E:BE:06:B8:A0:4B:27:3E:E5:66:4A:90:D3:D3:38:EC:EE:D5:5E:DE:71:05:69:80:04:5A:8D:68:AD"
+      ]
+    }
+  }
+]
