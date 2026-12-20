@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["M9TFARS5JH.com.hatly.hatly-user"],
+        "appID": "M9TFARS5JH.com.hatly.hatly-user",
+        "paths": ["/shipments/*", "/trips/*", "/payment/redirect*"],
+        "components": [
+          { "/": "/shipments/*" },
+          { "/": "/trips/*" },
+          { "/": "/payment/redirect*" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["M9TFARS5JH.com.hatly.hatly-user"]
+  }
+}
